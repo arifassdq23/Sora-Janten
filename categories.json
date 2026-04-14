@@ -1,0 +1,18 @@
+{
+    "categories": [
+        "Lingkungan",
+        "Ekonomi",
+        "Olahraga",
+        "Pendidikan",
+        "Politik",
+        "Teknologi"
+    ],
+    "colors": {
+        "Lingkungan": "#20c997",
+        "Ekonomi": "#fd7e14",
+        "Olahraga": "#ff5722",
+        "Pendidikan": "#FFC107",
+        "Politik": "#6f42c1",
+        "Teknologi": "#17a2b8"
+    }
+}

@@ -1,0 +1,38 @@
+<script>
+// Theme toggle - include on all pages
+document.addEventListener('DOMContentLoaded', function() {
+    function setTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.documentElement.classList.add('dark-mode');
+            document.querySelectorAll('.theme-toggle i').forEach(function(el) {
+                el.classList.remove('fa-sun');
+                el.classList.add('fa-moon');
+            });
+        } else {
+            document.body.classList.remove('dark-mode');
+            document.documentElement.classList.remove('dark-mode');
+            document.querySelectorAll('.theme-toggle i').forEach(function(el) {
+                el.classList.remove('fa-moon');
+                el.classList.add('fa-sun');
+            });
+        }
+        localStorage.setItem('theme', mode);
+    }
+    
+    // Load saved theme
+    var saved = localStorage.getItem('theme');
+    if (saved) {
+        setTheme(saved);
+    }
+    
+    // Setup click handlers
+    document.querySelectorAll('.theme-toggle').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            var current = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+    });
+});
+</script>
